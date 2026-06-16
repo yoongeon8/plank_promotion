@@ -4,6 +4,14 @@ import logo from "../assets/logo.png";
 const Section = styled.section`
   padding: 140px 10%;
   background: #f8f9fa;
+
+  @media (max-width: 768px) {
+    padding: 80px 6%;
+  }
+
+  @media (max-width: 480px) {
+    padding: 60px 5%;
+  }
 `;
 
 const Container = styled.div`
@@ -14,6 +22,15 @@ const Container = styled.div`
 const Title = styled.h2`
   font-size: 52px;
   margin-bottom: 80px;
+
+  @media (max-width: 768px) {
+    font-size: 36px;
+    margin-bottom: 48px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 28px;
+  }
 `;
 
 const Logo = styled.img`
@@ -37,20 +54,35 @@ const Card = styled.div`
   align-items: center;
   gap: 40px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 28px 24px;
+  }
 `;
 
 const Left = styled.div`
-  width: 240px;        /* min-width → width 고정 */
-  flex-shrink: 0;      /* 줄어들지 않게 고정 */
+  width: 240px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
 `;
 
 const ItemTitle = styled.h3`
   font-size: 26px;
   font-weight: 700;
   margin-bottom: 8px;
+
+  @media (max-width: 480px) {
+    font-size: 20px;
+  }
 `;
 
 const SubLabel = styled.span`
@@ -78,6 +110,11 @@ const Divider = styled.div`
   width: 1px;
   height: 60px;
   background: #eeeeee;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    height: 1px;
+  }
 `;
 
 const Desc = styled.p`
@@ -85,12 +122,10 @@ const Desc = styled.p`
   line-height: 1.8;
   font-size: 17px;
   flex: 1;
-`;
 
-const Emoji = styled.div`
-  font-size: 40px;
-  min-width: 50px;
-  text-align: center;
+  @media (max-width: 480px) {
+    font-size: 15px;
+  }
 `;
 
 const TimelineSection = () => {
@@ -117,7 +152,7 @@ const TimelineSection = () => {
       title: "자동 알림",
       sub: "Notify",
       tags: ["마감", "알림"],
-      desc: "중요한 마감 일정과 프로젝트 상태를 자동으로 안내합니다.", 
+      desc: "중요한 마감 일정과 프로젝트 상태를 자동으로 안내합니다.",
     },
   ];
 
@@ -127,14 +162,12 @@ const TimelineSection = () => {
         <Title>
           <Logo src={logo} />와 함께하는 협업 흐름
         </Title>
-
         <Timeline>
           {items.map((item, i) => (
             <Card key={i}>
               <Left>
                 <ItemTitle>
-                  {item.title}{" "}
-                  <SubLabel>{item.sub}</SubLabel>
+                  {item.title} <SubLabel>{item.sub}</SubLabel>
                 </ItemTitle>
                 <Tags>
                   {item.tags.map((tag, j) => (
@@ -142,12 +175,8 @@ const TimelineSection = () => {
                   ))}
                 </Tags>
               </Left>
-
               <Divider />
-
               <Desc>{item.desc}</Desc>
-
-              <Emoji>{item.emoji}</Emoji>
             </Card>
           ))}
         </Timeline>

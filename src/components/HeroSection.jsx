@@ -10,6 +10,10 @@ const Section = styled.section`
   justify-content: center;
   padding: 0 10%;
   background: #ffffff;
+
+  @media (max-width: 768px) {
+    padding: 0 6%;
+  }
 `;
 
 const Container = styled.div`
@@ -24,19 +28,24 @@ const Container = styled.div`
     flex-direction: column;
     text-align: center;
     padding-top: 120px;
+    padding-bottom: 80px;
+    gap: 48px;
   }
 `;
 
 const Left = styled.div`
   flex: 1.2;
-  min-width: 600px;
+  min-width: 0;
+
+  @media (max-width: 1000px) {
+    width: 100%;
+  }
 `;
 
 const Title = styled.h1`
   font-size: 50px;
   line-height: 1.2;
   margin-bottom: 24px;
-
   white-space: pre-line;
 
   span {
@@ -44,7 +53,11 @@ const Title = styled.h1`
   }
 
   @media (max-width: 768px) {
-    font-size: 48px;
+    font-size: 36px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 28px;
   }
 `;
 
@@ -53,6 +66,10 @@ const Desc = styled.p`
   color: #666;
   line-height: 1.8;
   margin-bottom: 40px;
+
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
 `;
 
 const ButtonGroup = styled.div`
@@ -62,35 +79,36 @@ const ButtonGroup = styled.div`
   @media (max-width: 1000px) {
     justify-content: center;
   }
-`;
 
-const MainButton = styled.button`
-  padding: 18px 34px;
-  background: #b7d54d;
-  border-radius: 16px;
-  font-size: 18px;
-  font-weight: 600;
-  color: white;
-  transition: 0.3s;
-
-  &:hover {
-    transform: translateY(-3px);
+  @media (max-width: 480px) {
+    flex-direction: column;
   }
 `;
 
 const SubButton = styled.button`
   padding: 18px 34px;
-  //   background: white;
   background: #b7d54d;
   border-radius: 16px;
   font-size: 18px;
   font-weight: 600;
   color: white;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: 0.3s;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  @media (max-width: 480px) {
+    width: 100%;
+    font-size: 16px;
+    padding: 14px 24px;
+  }
 `;
 
 const Right = styled.div`
   flex: 1;
+  min-width: 0;
 `;
 
 const Preview = styled.img`
@@ -99,19 +117,21 @@ const Preview = styled.img`
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
 `;
 
-const Image = styled.img`
+const LogoImage = styled.img`
   width: 250px;
   margin-bottom: 20px;
+
+  @media (max-width: 768px) {
+    width: 180px;
+  }
 `;
 
 const HeroSection = () => {
   const scrollToTimeline = () => {
     const section = document.getElementById("timeline");
-
-    section?.scrollIntoView({
-      behavior: "smooth",
-    });
+    section?.scrollIntoView({ behavior: "smooth" });
   };
+
   return (
     <Section>
       <Container>
@@ -122,20 +142,16 @@ const HeroSection = () => {
             새로운 방식,
             <br />
           </Title>
-          <Image src={logo} />
-
+          <LogoImage src={logo} />
           <Desc>
             학생 팀플부터 기업 프로젝트까지.
             <br />
             일정, 피드백, 채팅, 알림을 하나로 관리하세요.
           </Desc>
-
           <ButtonGroup>
-            {/* <MainButton>서비스 시작하기</MainButton> */}
             <SubButton onClick={scrollToTimeline}>기능 살펴보기</SubButton>
           </ButtonGroup>
         </Left>
-
         <Right>
           <Preview src={home} />
         </Right>

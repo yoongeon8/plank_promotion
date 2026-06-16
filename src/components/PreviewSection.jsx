@@ -7,6 +7,14 @@ import project from "../assets/project.png";
 const Section = styled.section`
   padding: 140px 10%;
   background: #ffffff;
+
+  @media (max-width: 768px) {
+    padding: 80px 6%;
+  }
+
+  @media (max-width: 480px) {
+    padding: 60px 5%;
+  }
 `;
 
 const Container = styled.div`
@@ -17,6 +25,10 @@ const Container = styled.div`
 const Top = styled.div`
   text-align: center;
   margin-bottom: 80px;
+
+  @media (max-width: 768px) {
+    margin-bottom: 48px;
+  }
 `;
 
 const SmallTitle = styled.p`
@@ -27,18 +39,34 @@ const SmallTitle = styled.p`
 
 const Title = styled.h2`
   font-size: 56px;
+
+  @media (max-width: 768px) {
+    font-size: 36px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 28px;
+  }
 `;
 
 const ImageGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr;
   gap: 50px;
+
+  @media (max-width: 480px) {
+    gap: 30px;
+  }
 `;
 
 const Image = styled.img`
   width: 100%;
   border-radius: 30px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+
+  @media (max-width: 480px) {
+    border-radius: 16px;
+  }
 `;
 
 const PreviewSection = () => {
@@ -49,13 +77,11 @@ const PreviewSection = () => {
           <SmallTitle>UI PREVIEW</SmallTitle>
           <Title>직관적인 인터페이스</Title>
         </Top>
-
         <ImageGrid>
           <Image src={login} />
           <Image src={schedule} />
           <Image src={home} />
           <Image src={project} />
-          <p>예시 이미지입니다.</p>
         </ImageGrid>
       </Container>
     </Section>
