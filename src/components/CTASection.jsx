@@ -90,7 +90,7 @@ const CTASection = () => {
           Plank와 함께 일정 관리부터 협업까지
           하나의 플랫폼에서 해결하세요.
         </Desc>
-        <Button>지금 시작하기</Button>
+        <Button onClick={() => window.location.href = "https://palnk-web.vercel.app"}>지금 시작하기</Button>
       </Box>
     </Section>
   );
