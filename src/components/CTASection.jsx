@@ -91,7 +91,7 @@ const CTASection = () => {
           하나의 플랫폼에서 해결하세요.
         </Desc>
         <Button onClick={() => window.location.href = "https://plank-web.vercel.app"}>지금 시작하기</Button>
-      </Box>
+      </Box> 
     </Section>
   );
 };
