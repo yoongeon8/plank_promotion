@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 const AutoScrollLayout = ({ children }) => {
   const containerRef = useRef(null);
   const stateRef = useRef({
-    speed: 2.5,             // 스크롤 속도 (원하는 대로 조절 가능)
+    speed: 1.8,             // 스크롤 속도 (원하는 대로 조절 가능)
     isUserScrolling: false,
     timeoutId: null,
   });
