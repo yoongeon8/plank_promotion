@@ -1,3 +1,5 @@
+import GlobalStyle from "../styles/GlobalStyle";
+import AutoScrollLayout from "../components/AutoScrollLayout";
 import HeroSection from "../components/HeroSection";
 import AboutSection from "../components/AboutSection";
 import FeatureSection from "../components/FeatureSection";
@@ -9,13 +11,16 @@ import Footer from "../components/Footer";
 const LandingPage = () => {
   return (
     <>
-      <HeroSection />
-      <AboutSection />
-      <FeatureSection />
-      <PreviewSection />
-      <TimelineSection />
-      <CTASection />
-      <Footer />
+      <GlobalStyle />
+      <AutoScrollLayout>
+        <HeroSection />
+        <AboutSection />
+        <FeatureSection />
+        <PreviewSection />
+        <TimelineSection />
+        <CTASection />
+        <Footer />
+      </AutoScrollLayout>
     </>
   );
 };
